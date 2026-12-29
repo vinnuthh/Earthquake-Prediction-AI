@@ -1,0 +1,46 @@
+@'
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+credentials.json
+secrets.json
+
+# Generated datasets
+dataset/*
+
+# Trained models: keep only the production five-year model
+models/*
+!models/random_forest_model_5years.pkl
+
+# Generated reports, predictions and monitoring archives
+reports/*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Database runtime files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Path .gitignore -Encoding utf8
+
+Write-Host "`n.gitignore created successfully!" -ForegroundColor Green
+
+Get-Content .gitignore
